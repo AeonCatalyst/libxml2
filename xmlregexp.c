@@ -4871,7 +4871,8 @@ xmlFAParseCharClassEsc(xmlRegParserCtxtPtr ctxt) {
 	(cur == '@') ||     /*   +  |     +       |    +   */
 	(cur == '`') ||     /*   +  |     +       |    +   */
 	(cur == '~') ||     /*   +  |     +       |    +   */
-	(cur == 'u')) {     /*      |     +       |    +   */
+	(cur == 'u') ||     /*      |     +       |    +   */
+        (cur == 'f')) {
 	if (ctxt->atom == NULL) {
 	    ctxt->atom = xmlRegNewAtom(ctxt, XML_REGEXP_CHARVAL);
 	    if (ctxt->atom != NULL) {
@@ -4884,6 +4885,9 @@ xmlFAParseCharClassEsc(xmlRegParserCtxtPtr ctxt) {
 			break;
 		    case 't':
 		        ctxt->atom->codepoint = '\t';
+			break;
+		    case 'f':
+		        ctxt->atom->codepoint = '\f';
 			break;
 		    case 'u':
 			cur = parse_escaped_codepoint(ctxt);
@@ -4906,6 +4910,9 @@ xmlFAParseCharClassEsc(xmlRegParserCtxtPtr ctxt) {
                     break;
                 case 't':
                     cur = '\t';
+                    break;
+                case 'f':
+                    cur = '\f';
                     break;
                 case 'u':
                     cur = parse_escaped_codepoint(ctxt);
@@ -4999,6 +5006,7 @@ xmlFAParseCharRange(xmlRegParserCtxtPtr ctxt) {
 	    case 'n': start = 0xA; break;
 	    case 'r': start = 0xD; break;
 	    case 't': start = 0x9; break;
+	    case 'f': start = 0xC; break;
 	    case 'u':
 		start = parse_escaped_codepoint(ctxt);
 		if (start < 0) {
@@ -5056,6 +5064,7 @@ xmlFAParseCharRange(xmlRegParserCtxtPtr ctxt) {
 	    case 'n': end = 0xA; break;
 	    case 'r': end = 0xD; break;
 	    case 't': end = 0x9; break;
+	    case 'f': end = 0xC; break;
 	    case 'u':
 		end = parse_escaped_codepoint(ctxt);
 		if (end < 0) {
@@ -5109,7 +5118,7 @@ xmlFAParsePosCharGroup(xmlRegParserCtxtPtr ctxt) {
     do {
         if (CUR == '\\') {
 	    switch (NXT(1)) {
-		case 'n': case 'r': case 't': case 'u':
+		case 'n': case 'r': case 't': case 'f': case 'u':
 		case '\\': case '|': case '.': case '-': case '^': case '?':
 		case '*': case '+': case '{': case '}': case '(': case ')':
 		case '[': case ']': case '!': case '"': case '#': case '$':
