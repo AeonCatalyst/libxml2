@@ -1,0 +1,8 @@
+Regexp: \f
+a: Fail
+Regexp: [^\f]
+a: Ok
+Regexp: [^\r\n\f]
+a: Ok
+\r: Fail
+\n: Fail
