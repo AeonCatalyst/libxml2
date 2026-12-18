@@ -4731,6 +4731,7 @@ xmlTextReaderSetup(xmlTextReader *reader,
     reader->entNr = 0;
     reader->parserFlags = options;
     reader->validate = XML_TEXTREADER_NOT_VALIDATE;
+    reader->state = XML_TEXTREADER_START;
     if ((input != NULL) && (reader->input != NULL) &&
         (reader->allocs & XML_TEXTREADER_INPUT)) {
 	xmlFreeParserInputBuffer(reader->input);
