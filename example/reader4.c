@@ -75,6 +75,15 @@ int main(int argc, char **argv) {
       return(1);
     }
     processDoc(readerPtr);
+    /*
+     * Since we've called xmlTextReaderCurrentDoc, we now have to
+     * clean up after ourselves.  We only have to do this the last
+     * time, because xmlReaderNewFile calls xmlCtxtReset which takes
+     * care of it.
+     */
+    docPtr = xmlTextReaderCurrentDoc(readerPtr);
+    if (docPtr != NULL)
+      xmlFreeDoc(docPtr);
 
     /*
      * The reader can be reused for subsequent files.
@@ -86,17 +95,10 @@ int main(int argc, char **argv) {
 	  return(1);
 	}
         processDoc(readerPtr);
+        docPtr = xmlTextReaderCurrentDoc(readerPtr);
+        if (docPtr != NULL)
+          xmlFreeDoc(docPtr);
     }
-
-    /*
-     * Since we've called xmlTextReaderCurrentDoc, we now have to
-     * clean up after ourselves.  We only have to do this the last
-     * time, because xmlReaderNewFile calls xmlCtxtReset which takes
-     * care of it.
-     */
-    docPtr = xmlTextReaderCurrentDoc(readerPtr);
-    if (docPtr != NULL)
-      xmlFreeDoc(docPtr);
 
     /*
      * Clean up the reader.
